@@ -1,0 +1,26 @@
+{
+  "id": "rag-quirk-ids",
+  "repo": "${PROJECTS_ROOT}/opencode-rag",
+  "base": "453679e~1",
+  "fix": "453679e",
+  "prompt": "The `recall_quirks` tool (`src/opencode/tools.ts`) does not show each result's full prefixed quirk id, even though the same id is what `update_quirk` / `delete_quirk` compare literally and the tool description tells the model to pass the id through unchanged. Also `quirk list` (`src/cli/commands/quirk.ts`) does not print the id under each entry as `doc/cli.md` documents. Update the recall_quirks result output so each result line includes the full quirk id in the form ``id: `<id>` ``, include a `quirkIds` array of the full ids in the tool's result `metadata`, and have `quirk list` print the id under each listed entry. Keep the rest of the output format intact.",
+  "check": [
+    "node",
+    "--import",
+    "tsx",
+    "--test",
+    "src/__tests__/opencode/recall-quirks-tool.test.ts"
+  ],
+  "testFiles": [
+    "src/__tests__/opencode/recall-quirks-tool.test.ts"
+  ],
+  "timeoutSeconds": 600,
+  "tags": [
+    "typescript",
+    "node",
+    "opencode-rag",
+    "bugfix",
+    "quirks"
+  ],
+  "notes": "Commit 453679e (2026-10-29). New regression test file in the commit."
+}

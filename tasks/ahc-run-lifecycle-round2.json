@@ -1,0 +1,33 @@
+{
+  "id": "ahc-run-lifecycle-round2",
+  "repo": "${PROJECTS_ROOT}/agent-harness-console",
+  "base": "05d2935~1",
+  "fix": "05d2935",
+  "prompt": "Close the round-2 final-review findings in the Agent Harness Console (run lifecycle + approvals/board/redaction): (F1) a `run.stop` landing during `await oc.createSession` is lost — the launch must re-read the run row after the create window closes, abort the just-created upstream session best-effort if a terminal verdict landed, skip the prompt and return the ACTUAL terminal row; `inspectUpstreamTurn` must recognise `finish: \"error\"` (with or without `error`), idle `outcome: \"failed\"` and `outcome: \"interrupted\"` (→ `stopped`); `errorMessageFromPayload` reads `data?.error ?? error`; add a guarded `settleRunIfActive` plus a `freshest()` re-read on every reconcile exit; build the prompt inside the launch try/failRun; `failRun` uses the guarded settle. (F2) approvals must pin `matrixHash(loadMatrix())` (the FILE that renders) instead of the newest `matrix_versions` row, `GET /api/matrix` reports the hash of the body it returns, the certification report pins `matrixHash(activeMatrix)`; the board payload carries `ledgerResolution` (ok/unresolved/not_found + reason + path) with `stale` when the file is missing/unresolved, the rescan transport returns the `LedgerScanResult`, and BoardPage renders the resolution banner (\"No ledger yet\" only when the path resolves); the raw-ledger 404 must keep the two null causes distinguishable; providers redaction (stripUserInfo) hardening stays.",
+  "check": [
+    "bun",
+    "test",
+    "test/runs-api.test.ts",
+    "test/certification-api.test.ts",
+    "test/ledger-api.test.ts",
+    "test/providers.test.ts",
+    "test/board-page.test.tsx"
+  ],
+  "testFiles": [
+    "test/runs-api.test.ts",
+    "test/certification-api.test.ts",
+    "test/ledger-api.test.ts",
+    "test/providers.test.ts",
+    "test/board-page.test.tsx"
+  ],
+  "timeoutSeconds": 600,
+  "checkTimeoutSeconds": 240,
+  "tags": [
+    "typescript",
+    "bun",
+    "agent-harness-console",
+    "bugfix",
+    "review"
+  ],
+  "notes": "agent-harness-console 05d2935 (round-2 findings). Large multi-finding task."
+}

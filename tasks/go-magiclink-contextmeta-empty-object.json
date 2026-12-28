@@ -1,0 +1,29 @@
+{
+  "id": "go-magiclink-contextmeta-empty-object",
+  "repo": "${PROJECTS_ROOT}/carreira-cloud/microservices/magic-link-microservice",
+  "base": "0561912~1",
+  "fix": "0561912",
+  "prompt": "In `internal/handler/magic_link_handler.go` the validate handler collapses an explicitly empty stored contextMeta object (`{}`) into `null` because it tests `len(result.ContextMeta) > 0`. Switch to a nil check so an empty non-nil map round-trips as `{}` on the wire while truly absent metadata stays `null` (null vs {} is a distinguishable wire-format invariant).",
+  "check": [
+    "go",
+    "test",
+    "-count=1",
+    "-tags",
+    "acceptance",
+    "./tests",
+    "-run",
+    "ContextMeta"
+  ],
+  "testFiles": [
+    "tests/handler_validate_contextmeta_test.go"
+  ],
+  "timeoutSeconds": 600,
+  "checkTimeoutSeconds": 300,
+  "tags": [
+    "go",
+    "magic-link-microservice",
+    "bugfix",
+    "api"
+  ],
+  "notes": "magic-link-microservice 0561912 (C1). Acceptance-tagged test: go test -tags acceptance ./tests -run ContextMeta."
+}

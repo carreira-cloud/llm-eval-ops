@@ -1,0 +1,24 @@
+{
+  "id": "ahc-raw-ledger-404-reason",
+  "repo": "${PROJECTS_ROOT}/agent-harness-console",
+  "base": "8a691f1~1",
+  "fix": "8a691f1",
+  "prompt": "In `src/server/api/index.ts`, the `GET /api/plans/:id/ledger/raw` route throws a 404 with the message `plan <id> has no ledger path (no project attached)` whenever `ledgerPathFor` returns null. But `ledgerPathFor` returns null for two distinct reasons: no project row is attached, OR a project exists but none of its stored paths resolve inside that project's own workspace. Make the route look up the project and word the 404 message with the reason that actually holds: `no ledger path resolved inside project <name>'s workspace` when a project exists, `no project attached` otherwise. Keep the same status code (404), error code (NOT_FOUND) and response body keys; leave `ledgerPathFor` and the other routes untouched.",
+  "check": [
+    "bun",
+    "test",
+    "test/ledger-api.test.ts"
+  ],
+  "testFiles": [
+    "test/ledger-api.test.ts"
+  ],
+  "timeoutSeconds": 600,
+  "tags": [
+    "typescript",
+    "bun",
+    "agent-harness-console",
+    "bugfix",
+    "api"
+  ],
+  "notes": "Commit 8a691f1 (2026-12-21), the m8 ledger-404 part. The commit also patched scripts/multi-workspace-smoke.ts (repoUrl scheme), not asserted by this check."
+}

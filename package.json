@@ -1,0 +1,20 @@
+{
+  "name": "llm-eval-ops",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Measurement layer for local LLMs: session dataset harvest (accept/reject verdicts, KPIs) and repo-specific eval harness.",
+  "scripts": {
+    "dataset": "bun src/dataset/harvest.ts",
+    "export": "bun src/dataset/export-pairs.ts",
+    "kpi": "bun src/dataset/kpi.ts",
+    "eval": "bun src/eval/runner.ts",
+    "eval:verify": "bun src/eval/verify-tasks.ts",
+    "eval:report": "bun src/eval/report.ts",
+    "test": "bun test",
+    "budget-hint": "bun src/dataset/budget-hint.ts"
+  },
+  "engines": {
+    "bun": "1.4.4"
+  }
+}

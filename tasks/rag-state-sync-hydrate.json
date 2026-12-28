@@ -1,0 +1,26 @@
+{
+  "id": "rag-state-sync-hydrate",
+  "repo": "${PROJECTS_ROOT}/opencode-rag",
+  "base": "0e54888~1",
+  "fix": "0e54888",
+  "prompt": "In `src/core/state-sync.ts`, `hydrate()` routes every state marked `merge: true` through `mergeQuirkJsonl`, which parses JSONL (one record per line). The `manifest` and `.desc-cache` states are JSON objects, so the quirk merge returns an empty string and truncates the local file to 0 bytes — the next index sees a corrupt manifest, treats every file as new and re-describes everything (hours of work). A `mergeState()` helper that dispatches by state name (manifest → manifest merge, `.desc-cache` → desc-cache merge, quirk states → JSONL merge) already exists but is only wired into `flush()`. Make `hydrate()` dispatch merges by state name the same way, so a local manifest that differs from the central one merges (keeping both the local entry and remote entries) instead of being wiped.",
+  "check": [
+    "node",
+    "--import",
+    "tsx",
+    "--test",
+    "src/__tests__/core/state-sync.test.ts"
+  ],
+  "testFiles": [
+    "src/__tests__/core/state-sync.test.ts"
+  ],
+  "timeoutSeconds": 600,
+  "tags": [
+    "typescript",
+    "node",
+    "opencode-rag",
+    "bugfix",
+    "state-sync"
+  ],
+  "notes": "Commit 0e54888 (2026-11-23). Regression test added in state-sync.test.ts."
+}

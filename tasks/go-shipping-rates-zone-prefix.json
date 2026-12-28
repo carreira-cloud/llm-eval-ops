@@ -1,0 +1,28 @@
+{
+  "id": "go-shipping-rates-zone-prefix",
+  "repo": "${PROJECTS_ROOT}/carreira-cloud/microservices/shipping-microservice",
+  "base": "0e412e2~1",
+  "fix": "0e412e2",
+  "prompt": "Two rate-calculation bugs in `internal/service/rate_service.go`: (1) `zoneMatchesDestination` lets a zone that has postcode prefixes configured (and countries) match by country alone, so e.g. a zone with prefix `9` (Ilhas) bleeds into Lisboa/Continental results for country PT — require BOTH country and prefix when a zone has prefixes and countries (prefix-only still matches by prefix alone when the zone has no countries); (2) free shipping is a single global boolean (`qualifiesForFreeShipping`), so one eligible carrier makes every rate in the response free — replace it with per-(carrierConfigID, serviceLevel) eligibility so only the rate whose zone rule threshold is met gets `freeShipping=true`. Keep existing behaviour for valid matching rates; the zone-rule service levels used in tests match the adapter output strings.",
+  "check": [
+    "go",
+    "test",
+    "-count=1",
+    "./tests"
+  ],
+  "testFiles": [
+    "tests/acceptance_rate_shopping_test.go",
+    "tests/rate_service_extra_test.go",
+    "tests/rate_test.go",
+    "tests/rate_zone_prefix_test.go"
+  ],
+  "timeoutSeconds": 600,
+  "checkTimeoutSeconds": 600,
+  "tags": [
+    "go",
+    "shipping-microservice",
+    "bugfix",
+    "pricing"
+  ],
+  "notes": "shipping-microservice 0e412e2: zone-prefix bleeding + per-rate free shipping."
+}

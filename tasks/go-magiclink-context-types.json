@@ -1,0 +1,25 @@
+{
+  "id": "go-magiclink-context-types",
+  "repo": "${PROJECTS_ROOT}/carreira-cloud/microservices/magic-link-microservice",
+  "base": "e9bd4de~1",
+  "fix": "e9bd4de",
+  "prompt": "The magic-link contextType allow-list in `internal/handler/magic_link_handler.go` rejects two new types that are now minted in production: `email_verification` (self-serve signup verification) and `member_invite` (workspace membership invite). Add both to the allowed set and keep the validation error message in sync. Extract the allowed set to a package-level `validContextType(c string) bool` helper (backed by a map) so the enum is unit-testable without the acceptance harness; all ten allowed types must be accepted and empty / bogus / whitespace variants rejected.",
+  "check": [
+    "go",
+    "test",
+    "-count=1",
+    "./internal/handler"
+  ],
+  "testFiles": [
+    "internal/handler/magic_link_contexttype_test.go"
+  ],
+  "timeoutSeconds": 600,
+  "checkTimeoutSeconds": 300,
+  "tags": [
+    "go",
+    "magic-link-microservice",
+    "feature",
+    "api"
+  ],
+  "notes": "magic-link-microservice e9bd4de. Test calls package-level validContextType(c)."
+}

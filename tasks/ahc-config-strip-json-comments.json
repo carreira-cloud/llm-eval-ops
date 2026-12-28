@@ -1,0 +1,24 @@
+{
+  "id": "ahc-config-strip-json-comments",
+  "repo": "${PROJECTS_ROOT}/agent-harness-console",
+  "base": "e6d58c4~1",
+  "fix": "e6d58c4",
+  "prompt": "In `src/server/config-render.ts`, the `stripJsonComments` helper corrupts string escape sequences. When it encounters a backslash inside a JSON string it appends the backslash and the following character, then falls through and appends the backslash a second time. A unicode escape such as `\\u2013` becomes `\\u\\2013` (an invalid unicode escape) and `JSON.parse` of the whole config fails — `/api/providers` and `/api/providers/health` return 500 when the user config contains escapes. Fix `stripJsonComments` so escape sequences inside strings are preserved verbatim while comment stripping (line and block comments, quotes tracking) keeps working. Do not change the module's public API.",
+  "check": [
+    "bun",
+    "test",
+    "test/config-render.test.ts"
+  ],
+  "testFiles": [
+    "test/config-render.test.ts"
+  ],
+  "timeoutSeconds": 600,
+  "tags": [
+    "typescript",
+    "bun",
+    "agent-harness-console",
+    "bugfix",
+    "config"
+  ],
+  "notes": "Commit e6d58c4 (2026-12-20). Test pulled from fix after the run; base's test file predates the regression case."
+}

@@ -1,0 +1,33 @@
+{
+  "id": "rag-keyword-index-streaming",
+  "repo": "${PROJECTS_ROOT}/opencode-rag",
+  "base": "0fa84bc~1",
+  "fix": "0fa84bc",
+  "prompt": "Fix indexing for large workspaces: (1) stream save & load in `KeywordIndex` to eliminate V8 max string length errors (`ERR_STRING_TOO_LONG`); (2) add batch fetching (`getChunksByFilePaths`) for keyword-index rehydration; (3) stream large state files (>32MB) directly to/from ClickHouse in `StateSync`; (4) fix nested `includeDirs` traversal by adding `shouldTraverse()` to `IncludedMatcher`; (5) normalise legacy absolute manifest keys to workspace-relative on load; (6) raise the description cache limits (MAX_ENTRIES 500000, MAX_AGE_DAYS 90).",
+  "check": [
+    "node",
+    "--import",
+    "tsx",
+    "--test",
+    "src/__tests__/core/exclude.test.ts",
+    "src/__tests__/core/manifest.test.ts",
+    "src/__tests__/core/state-sync.test.ts",
+    "src/__tests__/indexer/keyword-rehydration.test.ts"
+  ],
+  "testFiles": [
+    "src/__tests__/core/exclude.test.ts",
+    "src/__tests__/core/manifest.test.ts",
+    "src/__tests__/core/state-sync.test.ts",
+    "src/__tests__/indexer/keyword-rehydration.test.ts"
+  ],
+  "timeoutSeconds": 600,
+  "checkTimeoutSeconds": 180,
+  "tags": [
+    "typescript",
+    "node",
+    "opencode-rag",
+    "bugfix",
+    "indexing"
+  ],
+  "notes": "opencode-rag 0fa84bc."
+}

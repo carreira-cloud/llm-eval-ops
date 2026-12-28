@@ -1,0 +1,27 @@
+{
+  "id": "go-newsletter-http-url-validation",
+  "repo": "${PROJECTS_ROOT}/carreira-cloud/microservices/newsletter-microservice",
+  "base": "7306298~1",
+  "fix": "7306298",
+  "prompt": "In `internal/config/config.go` and `internal/service/newsletter.go` the `isHTTPURL` helper only checks that the URL parses with an http(s) scheme, so host-less URLs like `http://` or `https:///path` and URLs carrying userinfo (`https://user:pass@host`) are accepted. Tighten both copies (they are deliberately duplicated — config cannot import service): after the scheme check require a non-empty host and reject userinfo (`u.User == nil`). Keep all other behaviour unchanged — valid http(s) URLs still pass, and the public-link-base validation and service-side tracking/click checks keep their existing handling of invalid values. Keep the two copies semantically identical.",
+  "check": [
+    "go",
+    "test",
+    "-count=1",
+    "./internal/config",
+    "./internal/service"
+  ],
+  "testFiles": [
+    "internal/config/config_test.go",
+    "internal/service/newsletter_test.go"
+  ],
+  "timeoutSeconds": 600,
+  "checkTimeoutSeconds": 300,
+  "tags": [
+    "go",
+    "newsletter-microservice",
+    "bugfix",
+    "security"
+  ],
+  "notes": "newsletter-microservice 7306298 (D4 r2 hardening). Tests: TestPublicLinkBaseURLsRejectsMalformedEntries + TestIsHTTPURLHostAndUserinfo."
+}

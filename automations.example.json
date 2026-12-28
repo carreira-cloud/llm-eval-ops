@@ -1,0 +1,33 @@
+{
+  "comment": "Example OpenCode automations for llm-eval-ops. Create them with the OpenCode automation tool (tools.automation.create) or POST /api/experimental/automation. Names start with 'eval-ops' so the opencode-eval-ops plugin lists them under /eval-ops-run. Replace <provider/model> with your build model id and /path/to/Projects with your checkout root.",
+  "directory": "/path/to/Projects",
+  "automations": [
+    {
+      "name": "eval-ops: dataset + KPI (daily)",
+      "trigger": { "type": "cron", "cron": "15 3 * * *", "tz": "Europe/Lisbon" },
+      "action": {
+        "type": "shell",
+        "timeoutMs": 600000,
+        "command": "PATH=$HOME/.local/bin:$HOME/.bun/bin:/usr/local/bin:/usr/bin:/bin; cd $HOME/Projects/llm-eval-ops && bun run src/dataset/harvest.ts && bun run src/dataset/kpi.ts && bun run src/dataset/export-pairs.ts"
+      }
+    },
+    {
+      "name": "eval-ops: smoke weekly",
+      "trigger": { "type": "cron", "cron": "30 4 * * 0", "tz": "Europe/Lisbon" },
+      "action": {
+        "type": "shell",
+        "timeoutMs": 3600000,
+        "command": "PATH=$HOME/.local/bin:$HOME/.bun/bin:/usr/local/bin:/usr/bin:/bin; cd $HOME/Projects/llm-eval-ops && bun run src/eval/verify-tasks.ts && bun run src/eval/runner.ts --model <provider/model> --task ahc-config --task rag-quirk-ids --timeout 1500 --run-id weekly-$(date +%Y%m%d) && bun run src/eval/report.ts"
+      }
+    },
+    {
+      "name": "eval-ops: full monthly",
+      "trigger": { "type": "cron", "cron": "0 5 1 * *", "tz": "Europe/Lisbon" },
+      "action": {
+        "type": "shell",
+        "timeoutMs": 21600000,
+        "command": "PATH=$HOME/.local/bin:$HOME/.bun/bin:/usr/local/bin:/usr/bin:/bin; cd $HOME/Projects/llm-eval-ops && bun run src/eval/verify-tasks.ts && bun run src/eval/runner.ts --model <provider/model> --timeout 1500 --run-id monthly-$(date +%Y%m) && bun run src/eval/report.ts"
+      }
+    }
+  ]
+}

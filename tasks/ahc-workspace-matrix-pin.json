@@ -1,0 +1,24 @@
+{
+  "id": "ahc-workspace-matrix-pin",
+  "repo": "${PROJECTS_ROOT}/agent-harness-console",
+  "base": "e819d90~1",
+  "fix": "e819d90",
+  "prompt": "In the Agent Harness Console API (`src/server/api/index.ts`), the `workspace.create` route renders the workspace config from the active matrix but leaves the workspace's `applied_matrix_hash` / `applied_matrix_at` columns null until the first apply or restart. Approval-status pins are therefore inconsistent for the workspace's first life and the audit cannot tell which matrix bytes the running config came from. The create render IS an apply of the active matrix, so record the same matrix pin the apply path records (using the same matrix-hash helper and the injected clock) at creation time. Do not change the config hash or the response shape.",
+  "check": [
+    "bun",
+    "test",
+    "test/workspace-a2.test.ts"
+  ],
+  "testFiles": [
+    "test/workspace-a2.test.ts"
+  ],
+  "timeoutSeconds": 600,
+  "tags": [
+    "typescript",
+    "bun",
+    "agent-harness-console",
+    "bugfix",
+    "api"
+  ],
+  "notes": "Commit e819d90 (2026-12-20). Test pulled from fix after the run."
+}

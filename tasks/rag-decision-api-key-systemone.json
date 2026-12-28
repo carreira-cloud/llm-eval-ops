@@ -1,0 +1,29 @@
+{
+  "id": "rag-decision-api-key-systemone",
+  "repo": "${PROJECTS_ROOT}/opencode-rag",
+  "base": "640f281~1",
+  "fix": "640f281",
+  "prompt": "Support API-key protected `/v1/systemone` decision endpoints in opencode-rag: (1) `DecisionConfig` (and `ShellGuardConfig`) gain an `apiKey` field sent as `Authorization: Bearer <key>` on decision requests (e.g. llama-swap auth); (2) `resolveSystemOneUrl` must strip a trailing `/v1` in addition to `/api` so OpenAI-compatible base URLs no longer produce `/v1/v1/systemone`; (3) 401/403 errors from the decision endpoint must give clear guidance pointing at `decision.apiKey`; (4) the shell guard inherits `decision.apiKey` and rebuilds its provider when the key changes.",
+  "check": [
+    "node",
+    "--import",
+    "tsx",
+    "--test",
+    "src/__tests__/decision/systemone.test.ts",
+    "src/__tests__/safety/shell-guard.test.ts"
+  ],
+  "testFiles": [
+    "src/__tests__/decision/systemone.test.ts",
+    "src/__tests__/safety/shell-guard.test.ts"
+  ],
+  "timeoutSeconds": 600,
+  "checkTimeoutSeconds": 180,
+  "tags": [
+    "typescript",
+    "node",
+    "opencode-rag",
+    "feature",
+    "config"
+  ],
+  "notes": "opencode-rag 640f281."
+}

@@ -1,0 +1,25 @@
+{
+  "id": "ahc-runtime-traps-restart-dedup",
+  "repo": "${PROJECTS_ROOT}/agent-harness-console",
+  "base": "41f99bb~1",
+  "fix": "41f99bb",
+  "prompt": "Fix three runtime traps in the Agent Harness Console API (`src/server/api/index.ts`): (1) `POST /api/workspaces/:id/restart` re-spawns whatever config was on disk — re-render from the CURRENT base + matrix BEFORE stopping; a failed render aborts the restart with 500 RENDER_FAILED and the workspace untouched; the pins follow the new bytes (`config_hash`, `applied_matrix_hash`/`applied_matrix_at`, same recording as the apply path), the audit row carries before→after hashes, and the provider cache is invalidated. (2) A plan whose project workspace is not running fails with a WORKSPACE_STOPPED error that must name the project and list its workspaces with their states. (3) A second `POST /api/projects/:id/workspaces` for the same project must be refused with 409 WORKSPACE_EXISTS naming the existing workspace (audited like every mutation) instead of creating a duplicate row sharing the directory.",
+  "check": [
+    "bun",
+    "test",
+    "test/workspace-a2.test.ts"
+  ],
+  "testFiles": [
+    "test/workspace-a2.test.ts"
+  ],
+  "timeoutSeconds": 600,
+  "checkTimeoutSeconds": 180,
+  "tags": [
+    "typescript",
+    "bun",
+    "agent-harness-console",
+    "bugfix",
+    "api"
+  ],
+  "notes": "agent-harness-console 41f99bb (A2 runtime traps)."
+}

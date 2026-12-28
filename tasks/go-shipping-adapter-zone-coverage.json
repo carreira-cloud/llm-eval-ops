@@ -1,0 +1,30 @@
+{
+  "id": "go-shipping-adapter-zone-coverage",
+  "repo": "${PROJECTS_ROOT}/carreira-cloud/microservices/shipping-microservice",
+  "base": "a306bb4~1",
+  "fix": "a306bb4",
+  "prompt": "In `internal/service/rate_service.go` add a `coveredRateKeys()` helper that builds the set of (carrierConfigID, serviceLevel) pairs from the zone rate rules matching the destination, and in `GetRates()` skip adapter results that are not in that set — preventing carriers from bleeding into destinations their zones do not cover. Also fix `zoneMatchesDestination` in `internal/carrier/manual/adapter.go` to match the corrected logic in rate_service.go: require both prefix and country when both are present, with country-only fallback only when the zone has no prefixes (so e.g. Estafeta with Lisboa prefix 1 does not appear for postal 9000 / Ilhas).",
+  "check": [
+    "go",
+    "test",
+    "-count=1",
+    "./tests"
+  ],
+  "testFiles": [
+    "tests/acceptance_rate_shopping_test.go",
+    "tests/coverage_boost_test.go",
+    "tests/coverage_final_test.go",
+    "tests/rate_service_extra_test.go",
+    "tests/rate_test.go",
+    "tests/rate_zone_prefix_test.go"
+  ],
+  "timeoutSeconds": 600,
+  "checkTimeoutSeconds": 600,
+  "tags": [
+    "go",
+    "shipping-microservice",
+    "bugfix",
+    "pricing"
+  ],
+  "notes": "shipping-microservice a306bb4: coveredRateKeys filter + manual adapter zone matching."
+}

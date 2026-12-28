@@ -1,0 +1,10 @@
+node_modules/
+data/
+results/runs/
+results/*.md
+results/*
+!results/.gitkeep
+!results/README.md
+*.log
+.DS_Store
+results/

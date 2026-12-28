@@ -1,0 +1,29 @@
+{
+  "id": "ahc-legacy-matrix-profile-migration",
+  "repo": "${PROJECTS_ROOT}/agent-harness-console",
+  "base": "906cac3~1",
+  "fix": "906cac3",
+  "prompt": "Two fixes: (1) the built-in matrix profile was renamed `remote-first` → `baseline`, but workspaces created earlier persist the literal `remote-first` in `matrix_profile` — `migrate()` must rewrite exactly that literal to `baseline` after the column ladder (idempotent, forward-only, scoped to `remote-first` only: arbitrary profile names such as `e2-amended` stay untouched, and a second `migrate()` is a no-op). (2) The model chip's local dot never fires for the real local ids: BoardCard and FinalReviewSheet key localness off an allowlist (`provider === \"local\" || provider === \"melious\"`) instead of the session MessageCard heuristic — provider id containing `local`, case-insensitive; drop the `melious` term. The chip must render the local class (`bg-local`) for a `local_llm/*` model and the non-local class (`bg-build`) for a remote id.",
+  "check": [
+    "bun",
+    "test",
+    "test/db.test.ts",
+    "test/board-page.test.tsx",
+    "test/final-review-state.test.ts"
+  ],
+  "testFiles": [
+    "test/db.test.ts",
+    "test/board-page.test.tsx",
+    "test/final-review-state.test.ts"
+  ],
+  "timeoutSeconds": 600,
+  "checkTimeoutSeconds": 180,
+  "tags": [
+    "typescript",
+    "bun",
+    "agent-harness-console",
+    "bugfix",
+    "migration"
+  ],
+  "notes": "agent-harness-console 906cac3 (D-B M1 + m1). test/final-review-state.test.ts chosen as the FinalReviewSheet suite; verify will confirm."
+}

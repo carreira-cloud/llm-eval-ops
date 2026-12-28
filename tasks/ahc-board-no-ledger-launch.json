@@ -1,0 +1,24 @@
+{
+  "id": "ahc-board-no-ledger-launch",
+  "repo": "${PROJECTS_ROOT}/agent-harness-console",
+  "base": "a586ba0~1",
+  "fix": "a586ba0",
+  "prompt": "In the web board (`src/web/routes/plans/BoardPage.tsx`), a plan that has no orchestration ledger yet renders ONLY an empty notice and returns early, so the header, phase selector and run control are hidden. A console-native plan has no ledger until its first run's orchestrator writes one, so its first run can never be launched (chicken and egg). The run gate has never been ledger-based — it is approval-based — the ledger only feeds the board projection. Change the no-ledger branch to fall through to the main board render so the header and run control stay live, showing the empty notice where the columns would be (keep the `board-empty` sentence and add a line that the launch above is live). The REFUSED branch must stay unchanged — a refusal still names itself and owns the screen.",
+  "check": [
+    "bun",
+    "test",
+    "test/board-page.test.tsx"
+  ],
+  "testFiles": [
+    "test/board-page.test.tsx"
+  ],
+  "timeoutSeconds": 600,
+  "tags": [
+    "typescript",
+    "bun",
+    "agent-harness-console",
+    "bugfix",
+    "frontend"
+  ],
+  "notes": "Commit a586ba0 (2026-12-20). e2e spec not run (needs Playwright); the testid assertion is in the unit file."
+}

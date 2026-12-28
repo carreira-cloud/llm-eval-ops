@@ -1,0 +1,27 @@
+{
+  "id": "ahc-editor-selection-context",
+  "repo": "${PROJECTS_ROOT}/agent-harness-console",
+  "base": "a22f202~1",
+  "fix": "a22f202",
+  "prompt": "In the plan editor co-authoring loop, make the code selection travel with the next message: (1) `planState.ts` exports `EditorSelection` (text + 1-based line span), `SELECTION_QUOTE_CAP = 2000` and `formatSelectionMessage(selection, instruction)` that produces `[selection L{n}–L{m}]` + quoted text + the instruction, capping a runaway selection at 2000 chars with a truncation marker while the instruction always survives; no selection → instruction verbatim. (2) `PlanEditor` tracks the live CodeMirror selection (text + 1-based line span) via the update listener, with a guard that does not re-render on an unchanged selection. (3) `ThreadSheet` shows a chip above the composer (`selection L{n}–L{m}` + first-line preview) while a selection is attached and sends the formatted message with the next turn; the selection is a snapshot at send time.",
+  "check": [
+    "bun",
+    "test",
+    "test/plan-editor-state.test.ts",
+    "test/thread-sheet.test.tsx"
+  ],
+  "testFiles": [
+    "test/plan-editor-state.test.ts",
+    "test/thread-sheet.test.tsx"
+  ],
+  "timeoutSeconds": 600,
+  "checkTimeoutSeconds": 180,
+  "tags": [
+    "typescript",
+    "bun",
+    "agent-harness-console",
+    "feature",
+    "frontend"
+  ],
+  "notes": "agent-harness-console a22f202 (E1 selection context)."
+}

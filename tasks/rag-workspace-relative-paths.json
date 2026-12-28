@@ -1,0 +1,29 @@
+{
+  "id": "rag-workspace-relative-paths",
+  "repo": "${PROJECTS_ROOT}/opencode-rag",
+  "base": "15cbf21~1",
+  "fix": "15cbf21",
+  "prompt": "Store workspace-relative keys end to end instead of absolute machine-specific paths: (1) `normalizeFilePath(filePath, cwd?)` returns a workspace-relative key and is idempotent (an already-relative path is returned unchanged, never re-resolved against an unrelated cwd); (2) `isInScanScope` accepts both absolute (git/legacy stores) and relative keys — relative keys previously fell outside the scope, silently disabling stale-file deletion and the orphan sweep; (3) vector stores relativise on write and on lookup using the workspace root (`ClickHouseStore` via `ResolvedClickHouseOptions.workspaceDir`, `LanceDbStore` as a constructor arg wired through `createVectorStore`, the web UI and the web API); (4) `StateSync` receives `cwd` everywhere it is constructed (plugin, web UI, web API) so `mergeManifestJson` actually scopes the merge.",
+  "check": [
+    "node",
+    "--import",
+    "tsx",
+    "--test",
+    "src/__tests__/core/manifest.test.ts",
+    "src/__tests__/indexer/indexer.test.ts"
+  ],
+  "testFiles": [
+    "src/__tests__/core/manifest.test.ts",
+    "src/__tests__/indexer/indexer.test.ts"
+  ],
+  "timeoutSeconds": 600,
+  "checkTimeoutSeconds": 180,
+  "tags": [
+    "typescript",
+    "node",
+    "opencode-rag",
+    "bugfix",
+    "paths"
+  ],
+  "notes": "opencode-rag 15cbf21."
+}

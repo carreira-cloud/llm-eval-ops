@@ -1,0 +1,26 @@
+{
+  "id": "rag-wiki-markdown-catalog",
+  "repo": "${PROJECTS_ROOT}/opencode-rag",
+  "base": "eb63c60~1",
+  "fix": "eb63c60",
+  "prompt": "In the wiki graph (`src/wiki/graph.ts`, with parsing in `src/wiki/page-parse.ts`), `buildWikiGraph` recognises catalog entries in `index.md` only when they are wikilinks (`[[page]]`). Standard markdown index links such as `- [A](entities/a.md)` are ignored, so pages listed that way are reported as uncataloged and missing-file markdown entries are not reported. The wiki protocol only mandates 'a link and one-line summary' per index entry, so extend catalog evidence to accept standard markdown page links as well: resolve the link target the same way wiki links are resolved, mark the target page cataloged, and for index entries whose file is missing record an `indexEntriesMissingFile` / dangling entry (`fromId: 'index'`, `raw`, normalized target). Wikilink behaviour and all other graph fields must stay unchanged.",
+  "check": [
+    "node",
+    "--import",
+    "tsx",
+    "--test",
+    "src/__tests__/wiki/parse-graph.test.ts"
+  ],
+  "testFiles": [
+    "src/__tests__/wiki/parse-graph.test.ts"
+  ],
+  "timeoutSeconds": 600,
+  "tags": [
+    "typescript",
+    "node",
+    "opencode-rag",
+    "bugfix",
+    "wiki"
+  ],
+  "notes": "Commit eb63c60 (2026-11-17). New test in parse-graph.test.ts; staleness-lint.test.ts also changed (skip wording) but is not part of the check."
+}
