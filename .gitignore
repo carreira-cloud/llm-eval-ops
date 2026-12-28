@@ -8,3 +8,5 @@ results/*
 *.log
 .DS_Store
 results/
+.opencode/
+AGENTS.md
