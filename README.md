@@ -30,6 +30,7 @@ bun run eval --model <provider/model> --task rag-quirk-ids --timeout 1500
 bun run eval --model <provider/model-a>,<provider/model-b> --tag bugfix
 bun run eval:report                # results/report.md + results/report.json — pass matrix + pass@1 per model
 bun run budget-hint                # measured medians + suggested E_runs ceiling for the state.md Budget block
+bun run state-check <state.md>     # validates the mandatory Budget table (exit 1 names missing/malformed rows)
 scripts/check-health.sh            # plugin/skill/agent registered? automations failed? kpi.json fresh?
 bun test                           # unit tests for the parsers and task loader
 ```

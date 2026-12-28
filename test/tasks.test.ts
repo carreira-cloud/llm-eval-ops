@@ -20,3 +20,30 @@ describe("task loading", () => {
     expect(expandPath("~/repo")).toEndWith("/repo")
   })
 })
+
+import { checkBudgetTable } from "../src/dataset/state-check.ts"
+
+describe("budget table enforcement (state.md)", () => {
+  const good = [
+    "| unit | cap | used | remaining |",
+    "| --- | --- | --- | --- |",
+    "| deliverables | 5 | 2 | 3 |",
+    "| builds | 13 | 4 | 9 |",
+    "| review rounds | 15 | 3 | 12 |",
+    "| subagent runs | 48 | 12 | 36 |",
+  ].join("\n")
+  test("accepts a complete budget table", () => {
+    expect(checkBudgetTable(good)).toEqual({ ok: true, missing: [], malformed: [] })
+  })
+  test("reports missing rows", () => {
+    const r = checkBudgetTable("| deliverables | 5 | 2 | 3 |")
+    expect(r.ok).toBe(false)
+    expect(r.missing).toEqual(["builds", "review rounds", "subagent runs"])
+  })
+  test("reports malformed numeric cells", () => {
+    const bad = good.replace("| builds | 13 | 4 | 9 |", "| builds | n/a | - | - |")
+    const r = checkBudgetTable(bad)
+    expect(r.ok).toBe(false)
+    expect(r.malformed.join(" ")).toContain("builds")
+  })
+})

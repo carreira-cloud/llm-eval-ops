@@ -12,7 +12,8 @@
     "eval:verify": "bun src/eval/verify-tasks.ts",
     "eval:report": "bun src/eval/report.ts",
     "test": "bun test",
-    "budget-hint": "bun src/dataset/budget-hint.ts"
+    "budget-hint": "bun src/dataset/budget-hint.ts",
+    "state-check": "bun src/dataset/state-check.ts"
   },
   "engines": {
     "bun": "1.4.4"

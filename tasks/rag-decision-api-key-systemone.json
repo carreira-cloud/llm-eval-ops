@@ -3,7 +3,7 @@
   "repo": "${PROJECTS_ROOT}/opencode-rag",
   "base": "640f281~1",
   "fix": "640f281",
-  "prompt": "Support API-key protected `/v1/systemone` decision endpoints in opencode-rag: (1) `DecisionConfig` (and `ShellGuardConfig`) gain an `apiKey` field sent as `Authorization: Bearer <key>` on decision requests (e.g. llama-swap auth); (2) `resolveSystemOneUrl` must strip a trailing `/v1` in addition to `/api` so OpenAI-compatible base URLs no longer produce `/v1/v1/systemone`; (3) 401/403 errors from the decision endpoint must give clear guidance pointing at `decision.apiKey`; (4) the shell guard inherits `decision.apiKey` and rebuilds its provider when the key changes.",
+  "prompt": "Support API-key protected `/v1/systemone` decision endpoints in opencode-rag: (1) `DecisionConfig` (and `ShellGuardConfig`) gain an `apiKey` field sent as `Authorization: Bearer <key>` on decision requests (e.g. llama-swap auth), and no Authorization header when absent; (2) `resolveSystemOneUrl` must strip a trailing `/v1` in addition to `/api` so OpenAI-compatible base URLs no longer produce `/v1/v1/systemone`; (3) a 401/403 from the decision endpoint must reject with an error whose message contains `Decision endpoint unauthorized (401)` (or `Decision endpoint forbidden (403)`) and points at `decision.apiKey` — e.g. `Decision endpoint unauthorized (401) — it requires an API key. Set \\`decision.apiKey\\` in your config (sent as Authorization: Bearer <key>).`; (4) the shell guard inherits `decision.apiKey` and rebuilds its provider when the key changes.",
   "check": [
     "node",
     "--import",
