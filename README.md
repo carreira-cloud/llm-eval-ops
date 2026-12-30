@@ -75,7 +75,10 @@ links back to the full transcript in `~/.local/share/opencode/opencode.db`.
 - `scripts/check-health.sh` verifies `eval-ops.panel.server` active, the skill and
   agent registered, no automation in `lastOutcome=failed`, and `data/kpi.json`
   younger than 48 h; exits non-zero (and notifies) otherwise — run it from a
-  scheduled automation or a smoke playbook.
+  scheduled automation or a smoke playbook. It retries the `opencode api` calls (3×2 s) so a service
+  restart is not read as a failure, and it **ignores its own** automation's
+  `lastOutcome` (otherwise one transient failure would make the check fail
+  forever).
 
 ## JSON outputs and the OpenCode panel
 
